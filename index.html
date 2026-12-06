@@ -25,15 +25,19 @@
     body { font-family: 'Inter', system-ui, sans-serif; background: #fff; color: #0c0c0c; overflow-x: hidden; }
     .wordmark { font-family: 'Bodoni Moda', Georgia, serif; letter-spacing: 0.16em; font-weight: 400; }
     .film-grain::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.06;
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.055;
       background-image: radial-gradient(rgba(255,255,255,0.85) 0.5px, transparent 0.5px);
       background-size: 3px 3px;
     }
     .slash-menu { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; padding: 6px 4px; }
     .slash-menu span { display: block; width: 1.5px; height: 22px; background: currentColor; transform: rotate(22deg); transition: transform .3s ease; }
     .slash-menu:hover span:nth-child(2) { transform: rotate(22deg) translateY(3px); }
-    .pill-card { border-radius: 9999px; overflow: hidden; position: relative; aspect-ratio: 9/17; background: #111; cursor: pointer; flex: 0 0 auto; transition: transform .4s ease; }
-    .pill-card:hover { transform: translateY(-4px); }
+    .pill-card { border-radius: 9999px; overflow: hidden; position: relative; aspect-ratio: 9/17; background: #111; cursor: pointer; flex: 0 0 auto; }
+    .pill-card img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.1); transition: transform .7s ease; }
+    .pill-card:hover img { transform: scale(1.06); }
+    .pill-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.15), rgba(0,0,0,0.5), rgba(0,0,0,0.25)); pointer-events: none; }
+    .product-img { filter: grayscale(100%) contrast(1.06); transition: transform .65s cubic-bezier(.22,1,.36,1); }
+    .product-card:hover .product-img { transform: scale(1.05); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -42,31 +46,25 @@
 
   <!-- HERO SECTION -->
   <section id="hero" class="relative min-h-screen bg-obsidian text-white flex flex-col justify-between overflow-hidden film-grain">
-    <!-- Monochrome Architectural Studio Backdrop -->
-    <div class="absolute inset-0 z-0 pointer-events-none" style="background: radial-gradient(circle at 52% 42%, #2a2a2a 0%, #111111 45%, #070707 100%);">
-      <svg class="w-full h-full opacity-35" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" fill="none">
-        <ellipse cx="600" cy="240" rx="220" ry="260" fill="url(#spotlight)"/>
-        <path d="M470 720 C475 520 510 380 555 310 C535 280 530 230 555 185 C580 140 635 140 658 185 C678 225 668 275 645 310 C695 385 725 525 735 720 Z" fill="#050505" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
-        <path d="M555 310 L600 410 L645 310" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"/>
-        <defs>
-          <radialGradient id="spotlight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(600 240) rotate(90) scale(260 220)">
-            <stop stop-color="#ffffff" stop-opacity="0.35"/>
-            <stop offset="1" stop-color="#0c0c0c" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-      </svg>
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1784940219626-3aa76268737c?fm=jpg&q=60&w=1800&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+        alt="DeskArt Editorial"
+        class="w-full h-full object-cover object-center opacity-80 grayscale contrast-110"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/30 to-black/75"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/55"></div>
     </div>
 
-    <!-- Header -->
-    <header class="relative z-20 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-7 pb-4 flex items-center justify-between gap-4">
-      <a href="#hero" class="wordmark text-xl sm:text-2xl text-white">DESKART</a>
+    <header class="relative z-20 w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 pt-6 pb-4 flex items-center justify-between gap-3">
+      <a href="#hero" class="wordmark text-lg sm:text-2xl text-white whitespace-nowrap">DESKART</a>
       <div class="flex items-center gap-3 sm:gap-5">
         <form id="hero-search-form" class="hidden md:flex items-center border border-white/40 rounded-full px-4 py-1.5 w-60 lg:w-72 bg-black/30 focus-within:border-white transition">
           <input id="hero-search-input" type="text" placeholder="SEARCH..." aria-label="Search collection" class="bg-transparent text-white placeholder-white/60 text-[11px] tracking-[0.18em] uppercase w-full focus:outline-none" />
           <button type="submit" aria-label="Search" class="text-white/80 hover:text-white ml-2 text-xs">&#9906;</button>
         </form>
-        <button id="currency-toggle-btn" type="button" class="border border-white/30 rounded-full px-3 py-1 text-[10px] tracking-[0.18em] uppercase text-white/85 hover:border-white transition">USD $</button>
-        <button id="open-bag-btn-hero" type="button" class="flex items-center gap-2 text-white/90 hover:text-white text-[11px] tracking-[0.16em] uppercase">
+        <button id="currency-toggle-btn" type="button" class="border border-white/30 rounded-full px-3 py-1 text-[10px] tracking-[0.18em] uppercase text-white/90 hover:border-white transition">USD $</button>
+        <button id="open-bag-btn-hero" type="button" class="flex items-center gap-1.5 text-white/90 hover:text-white text-[11px] tracking-[0.16em] uppercase">
           <span>BAG</span>
           <span id="bag-count-hero" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-white text-obsidian text-[10px] font-semibold">0</span>
         </button>
@@ -74,23 +72,21 @@
       </div>
     </header>
 
-    <!-- Hero Center -->
     <div class="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 my-auto py-16 grid grid-cols-1 md:grid-cols-12 items-center gap-12">
       <div class="md:col-span-5 space-y-3">
-        <p class="text-[11px] sm:text-xs leading-relaxed tracking-[0.18em] uppercase text-white/80 max-w-xs">&ldquo;STYLE IS A WAY TO SAY WHO YOU ARE WITHOUT HAVING TO SPEAK.&rdquo;</p>
-        <p class="text-[10px] tracking-[0.22em] uppercase text-white/55 pl-10">RACHEL ZOE</p>
+        <p class="text-[11px] sm:text-xs leading-relaxed tracking-[0.18em] uppercase text-white/85 max-w-xs">&ldquo;STYLE IS A WAY TO SAY WHO YOU ARE WITHOUT HAVING TO SPEAK.&rdquo;</p>
+        <p class="text-[10px] tracking-[0.22em] uppercase text-white/60 pl-10">RACHEL ZOE</p>
       </div>
       <div class="md:col-span-7 md:text-right flex flex-col md:items-end space-y-6">
         <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-normal tracking-[0.14em] uppercase leading-[1.2]">SILENCE IN FORM<br />POWER IN CRAFT</h1>
         <div class="flex flex-wrap items-center gap-4 md:justify-end">
-          <a href="#shop" class="border border-white/60 rounded-full px-9 py-3 text-[11px] tracking-[0.22em] uppercase hover:bg-white hover:text-obsidian transition">SHOP THE EDIT</a>
-          <button id="open-vip-btn" type="button" class="border border-white/30 rounded-full px-8 py-3 text-[11px] tracking-[0.22em] uppercase text-white/85 hover:border-white transition">SIGN UP</button>
+          <a href="#shop" class="border border-white/70 rounded-full px-9 py-3 text-[11px] tracking-[0.22em] uppercase hover:bg-white hover:text-obsidian transition">SHOP THE EDIT</a>
+          <button id="open-vip-btn" type="button" class="border border-white/35 rounded-full px-8 py-3 text-[11px] tracking-[0.22em] uppercase text-white/90 hover:border-white transition">SIGN UP</button>
         </div>
       </div>
     </div>
 
-    <!-- Hero Bottom Strip -->
-    <div class="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pb-8 pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3 text-center sm:text-left text-[10px] tracking-[0.22em] uppercase text-white/70">
+    <div class="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pb-8 pt-4 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-3 text-center sm:text-left text-[10px] tracking-[0.22em] uppercase text-white/75">
       <div>ARCHITECTURAL SILHOUETTES</div>
       <div class="sm:text-center">BESPOKE TAILORING</div>
       <div class="sm:text-right">LIMITED ATELIER RUNS</div>
@@ -115,28 +111,32 @@
       </div>
 
       <div id="pill-carousel" class="flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar scroll-smooth pb-2 justify-start lg:justify-center">
-        <div class="pill-card w-[200px] sm:w-[235px]" data-category-jump="OUTERWEAR" style="background: radial-gradient(circle at 50% 30%, #3a3a3a, #0e0e0e 75%);">
-          <div class="absolute inset-0 flex flex-col items-center justify-center text-white px-4 text-center">
+        <div class="pill-card w-[200px] sm:w-[235px]" data-category-jump="OUTERWEAR">
+          <img src="https://images.unsplash.com/photo-1610981109230-b34ea0241a97?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Outerwear" />
+          <div class="absolute inset-0 z-10 flex flex-col items-center justify-center text-white px-4 text-center">
             <span class="text-base sm:text-lg tracking-[0.24em] uppercase">OUTERWEAR</span>
-            <span class="text-[9px] tracking-[0.2em] uppercase text-white/70 mt-2">02 PIECES</span>
+            <span class="text-[9px] tracking-[0.2em] uppercase text-white/80 mt-2">02 PIECES</span>
           </div>
         </div>
-        <div class="pill-card w-[200px] sm:w-[235px]" data-category-jump="TAILORING" style="background: radial-gradient(circle at 50% 35%, #2f2f2f, #0a0a0a 75%);">
-          <div class="absolute inset-0 flex flex-col items-center justify-center text-white px-4 text-center">
+        <div class="pill-card w-[200px] sm:w-[235px]" data-category-jump="TAILORING">
+          <img src="https://images.unsplash.com/photo-1779406338055-47f457055c0e?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Tailoring" />
+          <div class="absolute inset-0 z-10 flex flex-col items-center justify-center text-white px-4 text-center">
             <span class="text-base sm:text-lg tracking-[0.24em] uppercase">TAILORING</span>
-            <span class="text-[9px] tracking-[0.2em] uppercase text-white/70 mt-2">02 PIECES</span>
+            <span class="text-[9px] tracking-[0.2em] uppercase text-white/80 mt-2">02 PIECES</span>
           </div>
         </div>
-        <div class="pill-card w-[200px] sm:w-[235px]" data-category-jump="ESSENTIALS" style="background: radial-gradient(circle at 50% 30%, #404040, #111111 75%);">
-          <div class="absolute inset-0 flex flex-col items-center justify-center text-white px-4 text-center">
+        <div class="pill-card w-[200px] sm:w-[235px]" data-category-jump="ESSENTIALS">
+          <img src="https://images.unsplash.com/photo-1774897778836-3b13763e71b3?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Essentials" />
+          <div class="absolute inset-0 z-10 flex flex-col items-center justify-center text-white px-4 text-center">
             <span class="text-base sm:text-lg tracking-[0.24em] uppercase">ESSENTIALS</span>
-            <span class="text-[9px] tracking-[0.2em] uppercase text-white/70 mt-2">02 PIECES</span>
+            <span class="text-[9px] tracking-[0.2em] uppercase text-white/80 mt-2">02 PIECES</span>
           </div>
         </div>
-        <div class="pill-card w-[200px] sm:w-[235px]" data-category-jump="ACCESSORIES" style="background: radial-gradient(circle at 50% 35%, #343434, #0c0c0c 75%);">
-          <div class="absolute inset-0 flex flex-col items-center justify-center text-white px-4 text-center">
+        <div class="pill-card w-[200px] sm:w-[235px]" data-category-jump="ACCESSORIES">
+          <img src="https://images.unsplash.com/photo-1786482376175-ff0feb2d8ae1?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Accessories" />
+          <div class="absolute inset-0 z-10 flex flex-col items-center justify-center text-white px-4 text-center">
             <span class="text-base sm:text-lg tracking-[0.24em] uppercase">ACCESSORIES</span>
-            <span class="text-[9px] tracking-[0.2em] uppercase text-white/70 mt-2">02 PIECES</span>
+            <span class="text-[9px] tracking-[0.2em] uppercase text-white/80 mt-2">02 PIECES</span>
           </div>
         </div>
       </div>
@@ -179,10 +179,12 @@
   <!-- ATELIER STORY -->
   <section id="atelier" class="bg-obsidian text-white py-20 sm:py-28 relative overflow-hidden film-grain">
     <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
-      <div class="lg:col-span-6 border border-white/15 p-10 sm:p-14 bg-white/[0.03] space-y-4">
-        <p class="text-[10px] tracking-[0.26em] uppercase text-white/50">ARCHIVE SPECIFICATION</p>
-        <p class="wordmark text-4xl sm:text-5xl uppercase leading-tight">620 GSM<br />VIRGIN WOOL</p>
-        <p class="text-xs text-white/65 tracking-[0.12em] uppercase">HAND-FINISHED CANVAS &bull; NUMBERED EDITION</p>
+      <div class="lg:col-span-6 border border-white/15 overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1791962831671-c869576205f0?fm=jpg&q=60&w=1200&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+          alt="DeskArt Tailoring Atelier"
+          class="w-full h-auto object-cover grayscale contrast-110"
+        />
       </div>
       <div class="lg:col-span-6 space-y-7">
         <div>
@@ -261,17 +263,26 @@
 
   <!-- QUICK VIEW MODAL -->
   <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70">
-    <div class="bg-white text-obsidian max-w-xl w-full p-7 sm:p-9 shadow-2xl relative space-y-5">
-      <button id="close-qv-btn" type="button" class="absolute top-4 right-5 text-lg">&times;</button>
-      <p id="qv-cat" class="text-[10px] tracking-[0.22em] uppercase text-ash"></p>
-      <h3 id="qv-title" class="wordmark text-2xl uppercase"></h3>
-      <p id="qv-price" class="text-base font-medium"></p>
-      <p id="qv-desc" class="text-xs text-black/70 leading-relaxed"></p>
-      <div>
-        <p class="text-[10px] tracking-[0.18em] uppercase text-ash mb-2">SELECT SIZE</p>
-        <div id="qv-sizes" class="flex flex-wrap gap-2"></div>
+    <div class="bg-white text-obsidian max-w-2xl w-full grid grid-cols-1 md:grid-cols-2 overflow-hidden shadow-2xl relative">
+      <button id="close-qv-btn" type="button" class="absolute top-3 right-4 z-10 w-8 h-8 rounded-full bg-white/90 text-obsidian flex items-center justify-center text-lg">&times;</button>
+      <div class="bg-stone aspect-[3/4] md:aspect-auto">
+        <img id="qv-img" src="" alt="" class="w-full h-full object-cover grayscale contrast-105" />
       </div>
-      <button id="qv-add-btn" type="button" class="w-full bg-obsidian text-white rounded-full py-3.5 text-[11px] tracking-[0.22em] uppercase">ADD TO BAG</button>
+      <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+        <div class="space-y-2">
+          <p id="qv-cat" class="text-[10px] tracking-[0.22em] uppercase text-ash"></p>
+          <h3 id="qv-title" class="wordmark text-2xl uppercase"></h3>
+          <p id="qv-price" class="text-base font-medium"></p>
+          <p id="qv-desc" class="text-xs text-black/70 leading-relaxed pt-1"></p>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <p class="text-[10px] tracking-[0.18em] uppercase text-ash mb-2">SELECT SIZE</p>
+            <div id="qv-sizes" class="flex flex-wrap gap-2"></div>
+          </div>
+          <button id="qv-add-btn" type="button" class="w-full bg-obsidian text-white rounded-full py-3.5 text-[11px] tracking-[0.22em] uppercase">ADD TO BAG</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -289,14 +300,14 @@
   <script>
     (function () {
       const PRODUCTS = [
-        { id: "da-01", title: "Monolith Wool Trench Coat", category: "OUTERWEAR", priceUsd: 890, sizes: ["S","M","L","XL"], shade: "#181818", description: "Architectural double-breasted overcoat in 620gsm Italian virgin wool." },
-        { id: "da-02", title: "Sculpted Double-Breasted Blazer", category: "TAILORING", priceUsd: 740, sizes: ["XS","S","M","L"], shade: "#222222", description: "Sharp peak-lapel blazer with full horsehair canvas structure." },
-        { id: "da-03", title: "Fine-Gauge Merino Turtleneck", category: "ESSENTIALS", priceUsd: 320, sizes: ["XS","S","M","L","XL"], shade: "#141414", description: "18-gauge extrafine merino knit with seamless rib-knit collar." },
-        { id: "da-04", title: "Noir Calfskin Architectural Tote", category: "ACCESSORIES", priceUsd: 680, sizes: ["ONE SIZE"], shade: "#1c1c1c", description: "Structured full-grain box calfskin tote with matte palladium hardware." },
-        { id: "da-05", title: "Atelier Pleated Wool Trousers", category: "TAILORING", priceUsd: 410, sizes: ["S","M","L","XL"], shade: "#262626", description: "High-waisted straight-leg Barathea wool trousers." },
-        { id: "da-06", title: "Brutalist Acetate Sunglasses", category: "ACCESSORIES", priceUsd: 290, sizes: ["ONE SIZE"], shade: "#101010", description: "Hand-polished 8mm Japanese acetate frames with smoked lenses." },
-        { id: "da-07", title: "Draped Cashmere Atelier Coat", category: "OUTERWEAR", priceUsd: 1150, sizes: ["S","M","L"], shade: "#1f1f1f", description: "Double-faced cashmere and wool blend coat hand-finished by master tailors." },
-        { id: "da-08", title: "Minimalist Ribbed Knit Column", category: "ESSENTIALS", priceUsd: 360, sizes: ["XS","S","M","L"], shade: "#171717", description: "Heavyweight Japanese compact-cotton knitwear engineered for clean lines." }
+        { id: "da-01", title: "Monolith Wool Trench Coat", category: "OUTERWEAR", priceUsd: 890, sizes: ["S","M","L","XL"], image: "https://images.unsplash.com/photo-1610981109230-b34ea0241a97?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "Architectural double-breasted overcoat in 620gsm Italian virgin wool." },
+        { id: "da-02", title: "Sculpted Double-Breasted Blazer", category: "TAILORING", priceUsd: 740, sizes: ["XS","S","M","L"], image: "https://images.unsplash.com/photo-1779406338055-47f457055c0e?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "Sharp peak-lapel blazer with full horsehair canvas structure." },
+        { id: "da-03", title: "Fine-Gauge Merino Turtleneck", category: "ESSENTIALS", priceUsd: 320, sizes: ["XS","S","M","L","XL"], image: "https://images.unsplash.com/photo-1774897778836-3b13763e71b3?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "18-gauge extrafine merino knit with seamless rib-knit collar." },
+        { id: "da-04", title: "Noir Calfskin Architectural Tote", category: "ACCESSORIES", priceUsd: 680, sizes: ["ONE SIZE"], image: "https://images.unsplash.com/photo-1786482376175-ff0feb2d8ae1?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "Structured full-grain box calfskin tote with matte palladium hardware." },
+        { id: "da-05", title: "Atelier Structured Jacket", category: "TAILORING", priceUsd: 590, sizes: ["S","M","L","XL"], image: "https://images.unsplash.com/photo-1772310626194-583633eea819?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE0fHx8ZW58MHx8fHx8", description: "Tailored cropped jacket cut from crisp Barathea wool." },
+        { id: "da-06", title: "Brutalist Acetate Eyewear", category: "ACCESSORIES", priceUsd: 290, sizes: ["ONE SIZE"], image: "https://images.unsplash.com/photo-1764627511600-a148c3eb9417?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "Hand-polished 8mm Japanese acetate frames with smoked lenses." },
+        { id: "da-07", title: "Draped Cashmere Atelier Coat", category: "OUTERWEAR", priceUsd: 1150, sizes: ["S","M","L"], image: "https://images.unsplash.com/photo-1648786221998-f1963e52a7fe?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "Double-faced cashmere and wool blend coat hand-finished by master tailors." },
+        { id: "da-08", title: "Minimalist Ribbed Knit Column", category: "ESSENTIALS", priceUsd: 360, sizes: ["XS","S","M","L"], image: "https://images.unsplash.com/photo-1557389767-53dbcb02fc98?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "Heavyweight Japanese compact-cotton knitwear engineered for clean lines." }
       ];
 
       const state = { category: "ALL", search: "", sort: "featured", currency: "USD", bag: [], wishlist: new Set(), promo: false, qvId: null, qvSize: null };
@@ -326,9 +337,9 @@
         } else bar.classList.add("hidden");
 
         document.getElementById("product-grid").innerHTML = items.length ? items.map(p => `
-          <article class="group flex flex-col">
-            <div class="relative aspect-[3/4] overflow-hidden border border-black/10 flex items-center justify-center text-white" style="background: radial-gradient(circle at 50% 35%, #3a3a3a, ${p.shade} 80%);">
-              <span class="wordmark text-xs tracking-[0.28em] text-white/35 uppercase cursor-pointer" data-qv="${p.id}">DESKART</span>
+          <article class="product-card group flex flex-col">
+            <div class="relative aspect-[3/4] overflow-hidden border border-black/10 bg-white">
+              <img src="${p.image}" alt="${p.title}" class="product-img w-full h-full object-cover cursor-pointer" data-qv="${p.id}" />
               <button type="button" data-wish="${p.id}" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-obsidian flex items-center justify-center text-xs">${state.wishlist.has(p.id) ? "♥" : "♡"}</button>
               <div class="absolute inset-x-3 bottom-3 flex gap-2">
                 <button type="button" data-qv="${p.id}" class="flex-1 bg-white/95 text-obsidian py-2 text-[10px] tracking-[0.18em] uppercase">QUICK VIEW</button>
@@ -369,9 +380,10 @@
         let sub = 0;
         box.innerHTML = state.bag.map(item => {
           const p = PRODUCTS.find(x => x.id === item.id); sub += p.priceUsd * item.qty;
-          return `<div class="flex justify-between items-center border-b border-black/10 pb-3">
-            <div><p class="text-xs uppercase font-medium">${p.title}</p><p class="text-[10px] text-ash uppercase">SIZE: ${item.size}</p></div>
-            <div class="flex items-center gap-3">
+          return `<div class="flex gap-3 items-center border-b border-black/10 pb-3">
+            <img src="${p.image}" alt="${p.title}" class="w-14 h-16 object-cover grayscale border border-black/10" />
+            <div class="flex-1"><p class="text-xs uppercase font-medium">${p.title}</p><p class="text-[10px] text-ash uppercase">SIZE: ${item.size}</p></div>
+            <div class="flex items-center gap-2">
               <button type="button" data-dec="${p.id}|${item.size}" class="px-2 border">-</button><span class="text-xs">${item.qty}</span><button type="button" data-inc="${p.id}|${item.size}" class="px-2 border">+</button>
               <span class="text-xs font-medium">${fmt(p.priceUsd * item.qty)}</span>
             </div>
@@ -406,6 +418,7 @@
         const qv = e.target.closest("[data-qv]"), add = e.target.closest("[data-quick-add]"), w = e.target.closest("[data-wish]");
         if (qv) {
           const p = PRODUCTS.find(x => x.id === qv.dataset.qv); state.qvId = p.id; state.qvSize = p.sizes[0];
+          document.getElementById("qv-img").src = p.image; document.getElementById("qv-img").alt = p.title;
           document.getElementById("qv-cat").textContent = p.category; document.getElementById("qv-title").textContent = p.title;
           document.getElementById("qv-price").textContent = fmt(p.priceUsd); document.getElementById("qv-desc").textContent = p.description;
           document.getElementById("qv-sizes").innerHTML = p.sizes.map(s => `<button type="button" data-sz="${s}" class="px-4 py-1.5 rounded-full text-[10px] border ${s === state.qvSize ? "bg-obsidian text-white" : ""}">${s}</button>`).join("");

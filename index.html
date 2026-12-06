@@ -25,18 +25,18 @@
     body { font-family: 'Inter', system-ui, sans-serif; background: #fff; color: #0c0c0c; overflow-x: hidden; }
     .wordmark { font-family: 'Bodoni Moda', Georgia, serif; letter-spacing: 0.16em; font-weight: 400; }
     .film-grain::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.055;
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.06;
       background-image: radial-gradient(rgba(255,255,255,0.85) 0.5px, transparent 0.5px);
       background-size: 3px 3px;
     }
     .slash-menu { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; padding: 6px 4px; }
     .slash-menu span { display: block; width: 1.5px; height: 22px; background: currentColor; transform: rotate(22deg); transition: transform .3s ease; }
     .slash-menu:hover span:nth-child(2) { transform: rotate(22deg) translateY(3px); }
-    .pill-card { border-radius: 9999px; overflow: hidden; position: relative; aspect-ratio: 9/17; background: #111; cursor: pointer; flex: 0 0 auto; }
-    .pill-card img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.1); transition: transform .7s ease; }
+    .pill-card { border-radius: 9999px; overflow: hidden; position: relative; aspect-ratio: 9/17; background: #0c0c0c; cursor: pointer; flex: 0 0 auto; }
+    .pill-card img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(1.22) brightness(0.88); transition: transform .7s ease; }
     .pill-card:hover img { transform: scale(1.06); }
-    .pill-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.15), rgba(0,0,0,0.5), rgba(0,0,0,0.25)); pointer-events: none; }
-    .product-img { filter: grayscale(100%) contrast(1.06); transition: transform .65s cubic-bezier(.22,1,.36,1); }
+    .pill-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.55), rgba(0,0,0,0.35)); pointer-events: none; }
+    .product-img { filter: grayscale(100%) contrast(1.18) brightness(0.92); transition: transform .65s cubic-bezier(.22,1,.36,1); }
     .product-card:hover .product-img { transform: scale(1.05); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -48,12 +48,12 @@
   <section id="hero" class="relative min-h-screen bg-obsidian text-white flex flex-col justify-between overflow-hidden film-grain">
     <div class="absolute inset-0 z-0">
       <img
-        src="https://images.unsplash.com/photo-1784940219626-3aa76268737c?fm=jpg&q=60&w=1800&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+        src="https://images.unsplash.com/photo-1779912217758-f334564f8502?fm=jpg&q=60&w=1800&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
         alt="DeskArt Editorial"
-        class="w-full h-full object-cover object-center opacity-80 grayscale contrast-110"
+        class="w-full h-full object-cover object-center opacity-85 grayscale contrast-125 brightness-90"
       />
-      <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/30 to-black/75"></div>
-      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/55"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/35 to-black/80"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/60"></div>
     </div>
 
     <header class="relative z-20 w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14 pt-6 pb-4 flex items-center justify-between gap-3">
@@ -112,28 +112,28 @@
 
       <div id="pill-carousel" class="flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar scroll-smooth pb-2 justify-start lg:justify-center">
         <div class="pill-card w-[200px] sm:w-[235px]" data-category-jump="OUTERWEAR">
-          <img src="https://images.unsplash.com/photo-1610981109230-b34ea0241a97?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Outerwear" />
+          <img src="https://images.unsplash.com/photo-1779911915533-51df473c20d2?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Outerwear" />
           <div class="absolute inset-0 z-10 flex flex-col items-center justify-center text-white px-4 text-center">
             <span class="text-base sm:text-lg tracking-[0.24em] uppercase">OUTERWEAR</span>
             <span class="text-[9px] tracking-[0.2em] uppercase text-white/80 mt-2">02 PIECES</span>
           </div>
         </div>
         <div class="pill-card w-[200px] sm:w-[235px]" data-category-jump="TAILORING">
-          <img src="https://images.unsplash.com/photo-1779406338055-47f457055c0e?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Tailoring" />
+          <img src="https://images.unsplash.com/photo-1779398970581-72bc4e741c81?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Tailoring" />
           <div class="absolute inset-0 z-10 flex flex-col items-center justify-center text-white px-4 text-center">
             <span class="text-base sm:text-lg tracking-[0.24em] uppercase">TAILORING</span>
             <span class="text-[9px] tracking-[0.2em] uppercase text-white/80 mt-2">02 PIECES</span>
           </div>
         </div>
         <div class="pill-card w-[200px] sm:w-[235px]" data-category-jump="ESSENTIALS">
-          <img src="https://images.unsplash.com/photo-1774897778836-3b13763e71b3?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Essentials" />
+          <img src="https://images.unsplash.com/photo-1778918006806-3cebb14c9932?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Essentials" />
           <div class="absolute inset-0 z-10 flex flex-col items-center justify-center text-white px-4 text-center">
             <span class="text-base sm:text-lg tracking-[0.24em] uppercase">ESSENTIALS</span>
             <span class="text-[9px] tracking-[0.2em] uppercase text-white/80 mt-2">02 PIECES</span>
           </div>
         </div>
         <div class="pill-card w-[200px] sm:w-[235px]" data-category-jump="ACCESSORIES">
-          <img src="https://images.unsplash.com/photo-1786482376175-ff0feb2d8ae1?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Accessories" />
+          <img src="https://images.unsplash.com/photo-1780943004155-1b2c5424fb2e?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Accessories" />
           <div class="absolute inset-0 z-10 flex flex-col items-center justify-center text-white px-4 text-center">
             <span class="text-base sm:text-lg tracking-[0.24em] uppercase">ACCESSORIES</span>
             <span class="text-[9px] tracking-[0.2em] uppercase text-white/80 mt-2">02 PIECES</span>
@@ -183,7 +183,7 @@
         <img
           src="https://images.unsplash.com/photo-1791962831671-c869576205f0?fm=jpg&q=60&w=1200&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
           alt="DeskArt Tailoring Atelier"
-          class="w-full h-auto object-cover grayscale contrast-110"
+          class="w-full h-auto object-cover grayscale contrast-125 brightness-90"
         />
       </div>
       <div class="lg:col-span-6 space-y-7">
@@ -266,7 +266,7 @@
     <div class="bg-white text-obsidian max-w-2xl w-full grid grid-cols-1 md:grid-cols-2 overflow-hidden shadow-2xl relative">
       <button id="close-qv-btn" type="button" class="absolute top-3 right-4 z-10 w-8 h-8 rounded-full bg-white/90 text-obsidian flex items-center justify-center text-lg">&times;</button>
       <div class="bg-stone aspect-[3/4] md:aspect-auto">
-        <img id="qv-img" src="" alt="" class="w-full h-full object-cover grayscale contrast-105" />
+        <img id="qv-img" src="" alt="" class="w-full h-full object-cover grayscale contrast-125 brightness-90" />
       </div>
       <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
         <div class="space-y-2">
@@ -286,7 +286,7 @@
     </div>
   </div>
 
-  <!-- ACTION MODAL (CHECKOUT / VIP / FITTING) -->
+  <!-- ACTION MODAL -->
   <div id="action-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70">
     <div class="bg-white text-obsidian max-w-md w-full p-7 shadow-2xl relative">
       <button id="close-action-modal" type="button" class="absolute top-5 right-5 text-xs tracking-[0.18em] uppercase text-ash">CLOSE &times;</button>
@@ -300,14 +300,14 @@
   <script>
     (function () {
       const PRODUCTS = [
-        { id: "da-01", title: "Monolith Wool Trench Coat", category: "OUTERWEAR", priceUsd: 890, sizes: ["S","M","L","XL"], image: "https://images.unsplash.com/photo-1610981109230-b34ea0241a97?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "Architectural double-breasted overcoat in 620gsm Italian virgin wool." },
-        { id: "da-02", title: "Sculpted Double-Breasted Blazer", category: "TAILORING", priceUsd: 740, sizes: ["XS","S","M","L"], image: "https://images.unsplash.com/photo-1779406338055-47f457055c0e?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "Sharp peak-lapel blazer with full horsehair canvas structure." },
-        { id: "da-03", title: "Fine-Gauge Merino Turtleneck", category: "ESSENTIALS", priceUsd: 320, sizes: ["XS","S","M","L","XL"], image: "https://images.unsplash.com/photo-1774897778836-3b13763e71b3?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "18-gauge extrafine merino knit with seamless rib-knit collar." },
-        { id: "da-04", title: "Noir Calfskin Architectural Tote", category: "ACCESSORIES", priceUsd: 680, sizes: ["ONE SIZE"], image: "https://images.unsplash.com/photo-1786482376175-ff0feb2d8ae1?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "Structured full-grain box calfskin tote with matte palladium hardware." },
-        { id: "da-05", title: "Atelier Structured Jacket", category: "TAILORING", priceUsd: 590, sizes: ["S","M","L","XL"], image: "https://images.unsplash.com/photo-1772310626194-583633eea819?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE0fHx8ZW58MHx8fHx8", description: "Tailored cropped jacket cut from crisp Barathea wool." },
-        { id: "da-06", title: "Brutalist Acetate Eyewear", category: "ACCESSORIES", priceUsd: 290, sizes: ["ONE SIZE"], image: "https://images.unsplash.com/photo-1764627511600-a148c3eb9417?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "Hand-polished 8mm Japanese acetate frames with smoked lenses." },
-        { id: "da-07", title: "Draped Cashmere Atelier Coat", category: "OUTERWEAR", priceUsd: 1150, sizes: ["S","M","L"], image: "https://images.unsplash.com/photo-1648786221998-f1963e52a7fe?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "Double-faced cashmere and wool blend coat hand-finished by master tailors." },
-        { id: "da-08", title: "Minimalist Ribbed Knit Column", category: "ESSENTIALS", priceUsd: 360, sizes: ["XS","S","M","L"], image: "https://images.unsplash.com/photo-1557389767-53dbcb02fc98?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "Heavyweight Japanese compact-cotton knitwear engineered for clean lines." }
+        { id: "da-01", title: "Monolith Wool Trench Coat", category: "OUTERWEAR", priceUsd: 890, sizes: ["S","M","L","XL"], image: "https://images.unsplash.com/photo-1779911915533-51df473c20d2?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "Architectural double-breasted overcoat in 620gsm Italian virgin wool." },
+        { id: "da-02", title: "Sculpted Couture Ensemble", category: "TAILORING", priceUsd: 740, sizes: ["XS","S","M","L"], image: "https://images.unsplash.com/photo-1779398970581-72bc4e741c81?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "Avant-garde monochrome tailoring with full horsehair canvas structure." },
+        { id: "da-03", title: "Minimalist Sculpted Column", category: "ESSENTIALS", priceUsd: 420, sizes: ["XS","S","M","L","XL"], image: "https://images.unsplash.com/photo-1778918006806-3cebb14c9932?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "Architectural cutout silhouette engineered for clean studio proportions." },
+        { id: "da-04", title: "Noir Extrait De Parfum", category: "ACCESSORIES", priceUsd: 340, sizes: ["100 ML"], image: "https://images.unsplash.com/photo-1780943004155-1b2c5424fb2e?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "Smoked cedar, obsidian vetiver, and black amber in a hand-cut flacon." },
+        { id: "da-05", title: "Atelier Structured Halter", category: "TAILORING", priceUsd: 590, sizes: ["S","M","L","XL"], image: "https://images.unsplash.com/photo-1788882337146-5a89dd39196a?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "Backless evening tailoring cut from crisp Barathea wool." },
+        { id: "da-06", title: "Noir Calfskin Briefcase", category: "ACCESSORIES", priceUsd: 680, sizes: ["ONE SIZE"], image: "https://images.unsplash.com/photo-1567357244786-35edb9b5e9a9?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "Structured full-grain box calfskin bag with matte palladium hardware." },
+        { id: "da-07", title: "Draped Leather Trench", category: "OUTERWEAR", priceUsd: 1150, sizes: ["S","M","L"], image: "https://images.unsplash.com/photo-1792775223505-bfba8d41056e?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "Full-length structured leather trench hand-finished by master tailors." },
+        { id: "da-08", title: "Obsidian Studio Suit", category: "ESSENTIALS", priceUsd: 780, sizes: ["XS","S","M","L"], image: "https://images.unsplash.com/photo-1779406338055-47f457055c0e?fm=jpg&q=60&w=900&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", description: "Heavyweight wool-blend suiting engineered for sharp architectural drape." }
       ];
 
       const state = { category: "ALL", search: "", sort: "featured", currency: "USD", bag: [], wishlist: new Set(), promo: false, qvId: null, qvSize: null };
@@ -338,7 +338,7 @@
 
         document.getElementById("product-grid").innerHTML = items.length ? items.map(p => `
           <article class="product-card group flex flex-col">
-            <div class="relative aspect-[3/4] overflow-hidden border border-black/10 bg-white">
+            <div class="relative aspect-[3/4] overflow-hidden border border-black/10 bg-obsidian">
               <img src="${p.image}" alt="${p.title}" class="product-img w-full h-full object-cover cursor-pointer" data-qv="${p.id}" />
               <button type="button" data-wish="${p.id}" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-obsidian flex items-center justify-center text-xs">${state.wishlist.has(p.id) ? "♥" : "♡"}</button>
               <div class="absolute inset-x-3 bottom-3 flex gap-2">
@@ -381,7 +381,7 @@
         box.innerHTML = state.bag.map(item => {
           const p = PRODUCTS.find(x => x.id === item.id); sub += p.priceUsd * item.qty;
           return `<div class="flex gap-3 items-center border-b border-black/10 pb-3">
-            <img src="${p.image}" alt="${p.title}" class="w-14 h-16 object-cover grayscale border border-black/10" />
+            <img src="${p.image}" alt="${p.title}" class="w-14 h-16 object-cover grayscale contrast-125 border border-black/10" />
             <div class="flex-1"><p class="text-xs uppercase font-medium">${p.title}</p><p class="text-[10px] text-ash uppercase">SIZE: ${item.size}</p></div>
             <div class="flex items-center gap-2">
               <button type="button" data-dec="${p.id}|${item.size}" class="px-2 border">-</button><span class="text-xs">${item.qty}</span><button type="button" data-inc="${p.id}|${item.size}" class="px-2 border">+</button>

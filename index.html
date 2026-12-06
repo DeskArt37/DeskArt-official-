@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DESKART — Architectural Luxury Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Bodoni Moda"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          colors: { obsidian: '#0c0c0c', stone: '#f6f5f3', ash: '#8c8c8c' }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #fff; color: #0c0c0c; overflow-x: hidden; }
+    .wordmark { font-family: 'Bodoni Moda', Georgia, serif; letter-spacing: 0.16em; font-weight: 400; }
+    .film-grain::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.06;
+      background-image: radial-gradient(rgba(255,255,255,0.85) 0.5px, transparent 0.5px);
+      background-size: 3px 3px;
+    }
+    .slash-menu { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; padding: 6px 4px; }
+    .slash-menu span { display: block; width: 1.5px; height: 22px; background: currentColor; transform: rotate(22deg); transition: transform .3s ease; }
+    .slash-menu:hover span:nth-child(2) { transform: rotate(22deg) translateY(3px); }
+    .pill-card { border-radius: 9999px; overflow: hidden; position: relative; aspect-ratio: 9/17; background: #111; cursor: pointer; flex: 0 0 auto; transition: transform .4s ease; }
+    .pill-card:hover { transform: translateY(-4px); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-white text-obsidian selection:bg-obsidian selection:text-white">
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="relative min-h-screen bg-obsidian text-white flex flex-col justify-between overflow-hidden film-grain">
+    <!-- Monochrome Architectural Studio Backdrop -->
+    <div class="absolute inset-0 z-0 pointer-events-none" style="background: radial-gradient(circle at 52% 42%, #2a2a2a 0%, #111111 45%, #070707 100%);">
+      <svg class="w-full h-full opacity-35" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" fill="none">
+        <ellipse cx="600" cy="240" rx="220" ry="260" fill="url(#spotlight)"/>
+        <path d="M470 720 C475 520 510 380 555 310 C535 280 530 230 555 185 C580 140 635 140 658 185 C678 225 668 275 645 310 C695 385 725 525 735 720 Z" fill="#050505" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+        <path d="M555 310 L600 410 L645 310" stroke="rgba(255,255,255,0.3)" stroke-width="1.2"/>
+        <defs>
+          <radialGradient id="spotlight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(600 240) rotate(90) scale(260 220)">
+            <stop stop-color="#ffffff" stop-opacity="0.35"/>
+            <stop offset="1" stop-color="#0c0c0c" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-20 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-7 pb-4 flex items-center justify-between gap-4">
+      <a href="#hero" class="wordmark text-xl sm:text-2xl text-white">DESKART</a>
+      <div class="flex items-center gap-3 sm:gap-5">
+        <form id="hero-search-form" class="hidden md:flex items-center border border-white/40 rounded-full px-4 py-1.5 w-60 lg:w-72 bg-black/30 focus-within:border-white transition">
+          <input id="hero-search-input" type="text" placeholder="SEARCH..." aria-label="Search collection" class="bg-transparent text-white placeholder-white/60 text-[11px] tracking-[0.18em] uppercase w-full focus:outline-none" />
+          <button type="submit" aria-label="Search" class="text-white/80 hover:text-white ml-2 text-xs">&#9906;</button>
+        </form>
+        <button id="currency-toggle-btn" type="button" class="border border-white/30 rounded-full px-3 py-1 text-[10px] tracking-[0.18em] uppercase text-white/85 hover:border-white transition">USD $</button>
+        <button id="open-bag-btn-hero" type="button" class="flex items-center gap-2 text-white/90 hover:text-white text-[11px] tracking-[0.16em] uppercase">
+          <span>BAG</span>
+          <span id="bag-count-hero" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-white text-obsidian text-[10px] font-semibold">0</span>
+        </button>
+        <button id="open-menu-btn-hero" type="button" aria-label="Open menu" class="slash-menu text-white"><span></span><span></span><span></span></button>
+      </div>
+    </header>
+
+    <!-- Hero Center -->
+    <div class="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 my-auto py-16 grid grid-cols-1 md:grid-cols-12 items-center gap-12">
+      <div class="md:col-span-5 space-y-3">
+        <p class="text-[11px] sm:text-xs leading-relaxed tracking-[0.18em] uppercase text-white/80 max-w-xs">&ldquo;STYLE IS A WAY TO SAY WHO YOU ARE WITHOUT HAVING TO SPEAK.&rdquo;</p>
+        <p class="text-[10px] tracking-[0.22em] uppercase text-white/55 pl-10">RACHEL ZOE</p>
+      </div>
+      <div class="md:col-span-7 md:text-right flex flex-col md:items-end space-y-6">
+        <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-normal tracking-[0.14em] uppercase leading-[1.2]">SILENCE IN FORM<br />POWER IN CRAFT</h1>
+        <div class="flex flex-wrap items-center gap-4 md:justify-end">
+          <a href="#shop" class="border border-white/60 rounded-full px-9 py-3 text-[11px] tracking-[0.22em] uppercase hover:bg-white hover:text-obsidian transition">SHOP THE EDIT</a>
+          <button id="open-vip-btn" type="button" class="border border-white/30 rounded-full px-8 py-3 text-[11px] tracking-[0.22em] uppercase text-white/85 hover:border-white transition">SIGN UP</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Bottom Strip -->
+    <div class="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pb-8 pt-4 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3 text-center sm:text-left text-[10px] tracking-[0.22em] uppercase text-white/70">
+      <div>ARCHITECTURAL SILHOUETTES</div>
+      <div class="sm:text-center">BESPOKE TAILORING</div>
+      <div class="sm:text-right">LIMITED ATELIER RUNS</div>
+    </div>
+  </section>
+
+  <!-- COLLECTIONS PILL CAROUSEL -->
+  <section id="collections" class="bg-white text-obsidian py-14 sm:py-20 border-b border-black/10">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+      <div class="flex items-center justify-between mb-10">
+        <span class="wordmark text-lg sm:text-xl">DESKART</span>
+        <div class="flex items-center gap-4">
+          <button id="open-bag-btn-light" type="button" class="text-[10px] tracking-[0.2em] uppercase text-obsidian/70 hover:text-obsidian">BAG (<span id="bag-count-light">0</span>)</button>
+          <button id="open-menu-btn-light" type="button" aria-label="Open menu" class="slash-menu text-obsidian"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 mb-10">
+        <button id="carousel-prev" type="button" aria-label="Previous" class="p-2 text-obsidian/70 hover:text-obsidian text-xl">&larr;</button>
+        <h2 class="text-xs sm:text-sm font-medium tracking-[0.26em] uppercase text-center">MOST POPULAR COLLECTIONS</h2>
+        <button id="carousel-next" type="button" aria-label="Next" class="p-2 text-obsidian/70 hover:text-obsidian text-xl">&rarr;</button>
+      </div>
+
+      <div id="pill-carousel" class="flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar scroll-smooth pb-2 justify-start lg:justify-center">
+        <div class="pill-card w-[200px] sm:w-[235px]" data-category-jump="OUTERWEAR" style="background: radial-gradient(circle at 50% 30%, #3a3a3a, #0e0e0e 75%);">
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-white px-4 text-center">
+            <span class="text-base sm:text-lg tracking-[0.24em] uppercase">OUTERWEAR</span>
+            <span class="text-[9px] tracking-[0.2em] uppercase text-white/70 mt-2">02 PIECES</span>
+          </div>
+        </div>
+        <div class="pill-card w-[200px] sm:w-[235px]" data-category-jump="TAILORING" style="background: radial-gradient(circle at 50% 35%, #2f2f2f, #0a0a0a 75%);">
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-white px-4 text-center">
+            <span class="text-base sm:text-lg tracking-[0.24em] uppercase">TAILORING</span>
+            <span class="text-[9px] tracking-[0.2em] uppercase text-white/70 mt-2">02 PIECES</span>
+          </div>
+        </div>
+        <div class="pill-card w-[200px] sm:w-[235px]" data-category-jump="ESSENTIALS" style="background: radial-gradient(circle at 50% 30%, #404040, #111111 75%);">
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-white px-4 text-center">
+            <span class="text-base sm:text-lg tracking-[0.24em] uppercase">ESSENTIALS</span>
+            <span class="text-[9px] tracking-[0.2em] uppercase text-white/70 mt-2">02 PIECES</span>
+          </div>
+        </div>
+        <div class="pill-card w-[200px] sm:w-[235px]" data-category-jump="ACCESSORIES" style="background: radial-gradient(circle at 50% 35%, #343434, #0c0c0c 75%);">
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-white px-4 text-center">
+            <span class="text-base sm:text-lg tracking-[0.24em] uppercase">ACCESSORIES</span>
+            <span class="text-[9px] tracking-[0.2em] uppercase text-white/70 mt-2">02 PIECES</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- E-COMMERCE SHOP GRID -->
+  <section id="shop" class="bg-stone text-obsidian py-16 sm:py-24">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-black/10">
+        <div>
+          <p class="text-[10px] tracking-[0.25em] uppercase text-ash mb-2">AUTUMN / WINTER ARCHIVE</p>
+          <h2 class="wordmark text-3xl sm:text-4xl uppercase">THE COLLECTION</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <div id="category-tabs" class="flex flex-wrap items-center gap-2">
+            <button type="button" data-cat="ALL" class="cat-tab px-4 py-1.5 rounded-full text-[10px] tracking-[0.18em] uppercase border border-obsidian bg-obsidian text-white">ALL</button>
+            <button type="button" data-cat="OUTERWEAR" class="cat-tab px-4 py-1.5 rounded-full text-[10px] tracking-[0.18em] uppercase border border-black/20">OUTERWEAR</button>
+            <button type="button" data-cat="TAILORING" class="cat-tab px-4 py-1.5 rounded-full text-[10px] tracking-[0.18em] uppercase border border-black/20">TAILORING</button>
+            <button type="button" data-cat="ESSENTIALS" class="cat-tab px-4 py-1.5 rounded-full text-[10px] tracking-[0.18em] uppercase border border-black/20">ESSENTIALS</button>
+            <button type="button" data-cat="ACCESSORIES" class="cat-tab px-4 py-1.5 rounded-full text-[10px] tracking-[0.18em] uppercase border border-black/20">ACCESSORIES</button>
+          </div>
+          <select id="sort-select" class="bg-white border border-black/20 rounded-full px-4 py-1.5 text-[10px] tracking-[0.16em] uppercase focus:outline-none">
+            <option value="featured">SORT: FEATURED</option>
+            <option value="price-asc">PRICE: LOW TO HIGH</option>
+            <option value="price-desc">PRICE: HIGH TO LOW</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="filter-status-bar" class="hidden mt-5 flex items-center justify-between bg-white px-5 py-3 border border-black/10 text-xs">
+        <span id="filter-status-text" class="tracking-[0.12em] uppercase text-[11px]"></span>
+        <button id="clear-filters-btn" type="button" class="text-[10px] tracking-[0.18em] uppercase underline">CLEAR ALL</button>
+      </div>
+
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12 mt-10"></div>
+    </div>
+  </section>
+
+  <!-- ATELIER STORY -->
+  <section id="atelier" class="bg-obsidian text-white py-20 sm:py-28 relative overflow-hidden film-grain">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+      <div class="lg:col-span-6 border border-white/15 p-10 sm:p-14 bg-white/[0.03] space-y-4">
+        <p class="text-[10px] tracking-[0.26em] uppercase text-white/50">ARCHIVE SPECIFICATION</p>
+        <p class="wordmark text-4xl sm:text-5xl uppercase leading-tight">620 GSM<br />VIRGIN WOOL</p>
+        <p class="text-xs text-white/65 tracking-[0.12em] uppercase">HAND-FINISHED CANVAS &bull; NUMBERED EDITION</p>
+      </div>
+      <div class="lg:col-span-6 space-y-7">
+        <div>
+          <p class="text-[10px] tracking-[0.26em] uppercase text-white/55 mb-3">THE ATELIER — DHAKA &amp; MILAN</p>
+          <h2 class="wordmark text-3xl sm:text-5xl leading-[1.12] uppercase">DESIGNED FOR<br />QUIET AUTHORITY</h2>
+        </div>
+        <p class="text-sm leading-relaxed text-white/75 max-w-xl">Every DeskArt piece is drafted in small, numbered runs using virgin Italian wool, structured calfskin, and Japanese selvedge knits.</p>
+        <button id="open-concierge-btn" type="button" class="border border-white/60 rounded-full px-8 py-3 text-[11px] tracking-[0.22em] uppercase hover:bg-white hover:text-obsidian transition">BOOK PRIVATE FITTING</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="bg-white text-obsidian pt-16 pb-10 border-t border-black/10">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+      <div class="flex flex-col md:flex-row justify-between gap-10 pb-12 border-b border-black/10">
+        <div class="space-y-4 max-w-sm">
+          <span class="wordmark text-2xl">DESKART</span>
+          <p class="text-xs text-black/65">Architectural monochrome ready-to-wear and bespoke leather goods.</p>
+          <form id="footer-newsletter-form" class="flex items-center border border-black/25 rounded-full p-1">
+            <input id="footer-email-input" type="email" required placeholder="ENTER EMAIL FOR PRIVATE DROPS" class="bg-transparent px-4 py-2 text-[10px] tracking-[0.14em] uppercase w-full focus:outline-none" />
+            <button type="submit" class="bg-obsidian text-white rounded-full px-5 py-2 text-[10px] tracking-[0.18em] uppercase">JOIN</button>
+          </form>
+        </div>
+        <div class="text-[11px] tracking-[0.12em] uppercase space-y-2 text-black/75">
+          <p class="text-[10px] tracking-[0.22em] text-ash mb-2">CLIENT CARE</p>
+          <p>concierge@deskart.studio</p>
+          <p>Gulshan Avenue, Dhaka &bull; Via Brera, Milan</p>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row justify-between gap-4 text-[10px] tracking-[0.2em] uppercase text-ash">
+        <span>&copy; 2026 DESKART ATELIER</span>
+        <span>PROMO CODE: <strong class="text-obsidian">DESKART10</strong> (10% OFF)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MENU OVERLAY -->
+  <div id="menu-overlay" class="fixed inset-0 z-50 bg-obsidian/95 text-white hidden flex-col justify-between p-6 sm:p-12">
+    <div class="flex items-center justify-between">
+      <span class="wordmark text-xl">DESKART</span>
+      <button id="close-menu-btn" type="button" class="text-xs tracking-[0.22em] uppercase border border-white/30 rounded-full px-5 py-2">CLOSE &times;</button>
+    </div>
+    <nav class="my-auto flex flex-col space-y-5">
+      <a href="#hero" class="menu-nav-link wordmark text-3xl sm:text-5xl uppercase">01 / Home</a>
+      <a href="#collections" class="menu-nav-link wordmark text-3xl sm:text-5xl uppercase">02 / Collections</a>
+      <a href="#shop" class="menu-nav-link wordmark text-3xl sm:text-5xl uppercase">03 / Shop The Edit</a>
+      <a href="#atelier" class="menu-nav-link wordmark text-3xl sm:text-5xl uppercase">04 / The Atelier</a>
+    </nav>
+    <div class="text-[10px] tracking-[0.22em] uppercase text-white/60">DHAKA &bull; MILAN &bull; PARIS</div>
+  </div>
+
+  <!-- SHOPPING BAG DRAWER -->
+  <div id="bag-drawer-wrap" class="fixed inset-0 z-50 hidden">
+    <div id="bag-backdrop" class="fixed inset-0 bg-black/60"></div>
+    <aside class="fixed top-0 right-0 h-full w-full max-w-md bg-white text-obsidian shadow-2xl flex flex-col justify-between">
+      <div class="px-6 py-5 border-b border-black/10 flex items-center justify-between">
+        <h3 class="wordmark text-lg uppercase">YOUR BAG</h3>
+        <button id="close-bag-btn" type="button" class="text-[11px] tracking-[0.18em] uppercase">CLOSE &times;</button>
+      </div>
+      <div id="bag-items-container" class="flex-1 overflow-y-auto px-6 py-5 space-y-5"></div>
+      <div class="px-6 py-5 border-t border-black/10 bg-stone space-y-4">
+        <form id="promo-form" class="flex gap-2">
+          <input id="promo-input" type="text" placeholder="PROMO: DESKART10" class="flex-1 bg-white border border-black/20 rounded-full px-4 py-2 text-[10px] tracking-[0.16em] uppercase focus:outline-none" />
+          <button type="submit" class="border border-obsidian rounded-full px-5 py-2 text-[10px] tracking-[0.16em] uppercase hover:bg-obsidian hover:text-white">APPLY</button>
+        </form>
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between"><span>SUBTOTAL</span><span id="bag-subtotal">$0</span></div>
+          <div id="bag-discount-row" class="hidden flex justify-between text-emerald-700"><span>PROMO (10% OFF)</span><span id="bag-discount">-$0</span></div>
+          <div class="flex justify-between font-medium text-sm pt-2 border-t border-black/10"><span>TOTAL</span><span id="bag-total">$0</span></div>
+        </div>
+        <button id="proceed-checkout-btn" type="button" class="w-full bg-obsidian text-white rounded-full py-3.5 text-[11px] tracking-[0.22em] uppercase disabled:opacity-40">PROCEED TO CHECKOUT</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- QUICK VIEW MODAL -->
+  <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70">
+    <div class="bg-white text-obsidian max-w-xl w-full p-7 sm:p-9 shadow-2xl relative space-y-5">
+      <button id="close-qv-btn" type="button" class="absolute top-4 right-5 text-lg">&times;</button>
+      <p id="qv-cat" class="text-[10px] tracking-[0.22em] uppercase text-ash"></p>
+      <h3 id="qv-title" class="wordmark text-2xl uppercase"></h3>
+      <p id="qv-price" class="text-base font-medium"></p>
+      <p id="qv-desc" class="text-xs text-black/70 leading-relaxed"></p>
+      <div>
+        <p class="text-[10px] tracking-[0.18em] uppercase text-ash mb-2">SELECT SIZE</p>
+        <div id="qv-sizes" class="flex flex-wrap gap-2"></div>
+      </div>
+      <button id="qv-add-btn" type="button" class="w-full bg-obsidian text-white rounded-full py-3.5 text-[11px] tracking-[0.22em] uppercase">ADD TO BAG</button>
+    </div>
+  </div>
+
+  <!-- ACTION MODAL (CHECKOUT / VIP / FITTING) -->
+  <div id="action-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70">
+    <div class="bg-white text-obsidian max-w-md w-full p-7 shadow-2xl relative">
+      <button id="close-action-modal" type="button" class="absolute top-5 right-5 text-xs tracking-[0.18em] uppercase text-ash">CLOSE &times;</button>
+      <div id="action-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[60] bg-obsidian text-white px-5 py-3 rounded-full text-[10px] tracking-[0.18em] uppercase shadow-xl opacity-0 pointer-events-none transition-all duration-300">ADDED</div>
+
+  <script>
+    (function () {
+      const PRODUCTS = [
+        { id: "da-01", title: "Monolith Wool Trench Coat", category: "OUTERWEAR", priceUsd: 890, sizes: ["S","M","L","XL"], shade: "#181818", description: "Architectural double-breasted overcoat in 620gsm Italian virgin wool." },
+        { id: "da-02", title: "Sculpted Double-Breasted Blazer", category: "TAILORING", priceUsd: 740, sizes: ["XS","S","M","L"], shade: "#222222", description: "Sharp peak-lapel blazer with full horsehair canvas structure." },
+        { id: "da-03", title: "Fine-Gauge Merino Turtleneck", category: "ESSENTIALS", priceUsd: 320, sizes: ["XS","S","M","L","XL"], shade: "#141414", description: "18-gauge extrafine merino knit with seamless rib-knit collar." },
+        { id: "da-04", title: "Noir Calfskin Architectural Tote", category: "ACCESSORIES", priceUsd: 680, sizes: ["ONE SIZE"], shade: "#1c1c1c", description: "Structured full-grain box calfskin tote with matte palladium hardware." },
+        { id: "da-05", title: "Atelier Pleated Wool Trousers", category: "TAILORING", priceUsd: 410, sizes: ["S","M","L","XL"], shade: "#262626", description: "High-waisted straight-leg Barathea wool trousers." },
+        { id: "da-06", title: "Brutalist Acetate Sunglasses", category: "ACCESSORIES", priceUsd: 290, sizes: ["ONE SIZE"], shade: "#101010", description: "Hand-polished 8mm Japanese acetate frames with smoked lenses." },
+        { id: "da-07", title: "Draped Cashmere Atelier Coat", category: "OUTERWEAR", priceUsd: 1150, sizes: ["S","M","L"], shade: "#1f1f1f", description: "Double-faced cashmere and wool blend coat hand-finished by master tailors." },
+        { id: "da-08", title: "Minimalist Ribbed Knit Column", category: "ESSENTIALS", priceUsd: 360, sizes: ["XS","S","M","L"], shade: "#171717", description: "Heavyweight Japanese compact-cotton knitwear engineered for clean lines." }
+      ];
+
+      const state = { category: "ALL", search: "", sort: "featured", currency: "USD", bag: [], wishlist: new Set(), promo: false, qvId: null, qvSize: null };
+      const fmt = (usd) => state.currency === "BDT" ? "৳" + Math.round(usd * 120).toLocaleString("en-US") : "$" + usd.toLocaleString("en-US");
+      let toastTimer;
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg; el.classList.remove("opacity-0");
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add("opacity-0"), 2200);
+      }
+
+      function renderProducts() {
+        const q = state.search.trim().toLowerCase();
+        let items = PRODUCTS.filter(p => (state.category === "ALL" || p.category === state.category) && (!q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)));
+        if (state.sort === "price-asc") items = [...items].sort((a,b) => a.priceUsd - b.priceUsd);
+        if (state.sort === "price-desc") items = [...items].sort((a,b) => b.priceUsd - a.priceUsd);
+
+        document.querySelectorAll(".cat-tab").forEach(btn => {
+          const active = btn.dataset.cat === state.category;
+          btn.classList.toggle("bg-obsidian", active); btn.classList.toggle("text-white", active); btn.classList.toggle("border-obsidian", active);
+        });
+
+        const bar = document.getElementById("filter-status-bar");
+        if (q || state.category !== "ALL") {
+          bar.classList.remove("hidden");
+          document.getElementById("filter-status-text").textContent = `SHOWING ${items.length} PIECES` + (state.category !== "ALL" ? ` IN ${state.category}` : "");
+        } else bar.classList.add("hidden");
+
+        document.getElementById("product-grid").innerHTML = items.length ? items.map(p => `
+          <article class="group flex flex-col">
+            <div class="relative aspect-[3/4] overflow-hidden border border-black/10 flex items-center justify-center text-white" style="background: radial-gradient(circle at 50% 35%, #3a3a3a, ${p.shade} 80%);">
+              <span class="wordmark text-xs tracking-[0.28em] text-white/35 uppercase cursor-pointer" data-qv="${p.id}">DESKART</span>
+              <button type="button" data-wish="${p.id}" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-obsidian flex items-center justify-center text-xs">${state.wishlist.has(p.id) ? "♥" : "♡"}</button>
+              <div class="absolute inset-x-3 bottom-3 flex gap-2">
+                <button type="button" data-qv="${p.id}" class="flex-1 bg-white/95 text-obsidian py-2 text-[10px] tracking-[0.18em] uppercase">QUICK VIEW</button>
+                <button type="button" data-quick-add="${p.id}" class="flex-1 bg-obsidian text-white py-2 text-[10px] tracking-[0.18em] uppercase">+ ADD</button>
+              </div>
+            </div>
+            <div class="pt-4 flex justify-between gap-3">
+              <div><p class="text-[9px] tracking-[0.2em] uppercase text-ash">${p.category}</p><h3 class="text-xs uppercase font-medium mt-1 cursor-pointer" data-qv="${p.id}">${p.title}</h3></div>
+              <span class="text-xs font-medium">${fmt(p.priceUsd)}</span>
+            </div>
+          </article>
+        `).join("") : `<p class="col-span-full py-12 text-center text-xs uppercase tracking-[0.2em] text-ash">NO PIECES FOUND</p>`;
+      }
+
+      function addToBag(id, size) {
+        const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+        const sz = size || p.sizes[0];
+        const found = state.bag.find(i => i.id === id && i.size === sz);
+        if (found) found.qty++; else state.bag.push({ id, size: sz, qty: 1 });
+        renderBag(); toast(`${p.title} (${sz}) ADDED`);
+      }
+
+      function renderBag() {
+        const qty = state.bag.reduce((s,i) => s + i.qty, 0);
+        document.getElementById("bag-count-hero").textContent = qty;
+        document.getElementById("bag-count-light").textContent = qty;
+        const box = document.getElementById("bag-items-container");
+        const btn = document.getElementById("proceed-checkout-btn");
+        if (!state.bag.length) {
+          box.innerHTML = `<p class="py-12 text-center text-xs uppercase tracking-[0.18em] text-ash">YOUR BAG IS EMPTY</p>`;
+          btn.disabled = true;
+          document.getElementById("bag-subtotal").textContent = fmt(0);
+          document.getElementById("bag-total").textContent = fmt(0);
+          document.getElementById("bag-discount-row").classList.add("hidden");
+          return;
+        }
+        btn.disabled = false;
+        let sub = 0;
+        box.innerHTML = state.bag.map(item => {
+          const p = PRODUCTS.find(x => x.id === item.id); sub += p.priceUsd * item.qty;
+          return `<div class="flex justify-between items-center border-b border-black/10 pb-3">
+            <div><p class="text-xs uppercase font-medium">${p.title}</p><p class="text-[10px] text-ash uppercase">SIZE: ${item.size}</p></div>
+            <div class="flex items-center gap-3">
+              <button type="button" data-dec="${p.id}|${item.size}" class="px-2 border">-</button><span class="text-xs">${item.qty}</span><button type="button" data-inc="${p.id}|${item.size}" class="px-2 border">+</button>
+              <span class="text-xs font-medium">${fmt(p.priceUsd * item.qty)}</span>
+            </div>
+          </div>`;
+        }).join("");
+        const disc = state.promo ? Math.round(sub * 0.1) : 0;
+        document.getElementById("bag-subtotal").textContent = fmt(sub);
+        document.getElementById("bag-discount-row").classList.toggle("hidden", !state.promo);
+        document.getElementById("bag-discount").textContent = "-" + fmt(disc);
+        document.getElementById("bag-total").textContent = fmt(sub - disc);
+      }
+
+      const toggleEl = (id, show) => { const e = document.getElementById(id); e.classList.toggle("hidden", !show); if (id.includes("modal") || id === "menu-overlay") e.classList.toggle("flex", show); };
+      function openModal(mode) {
+        const b = document.getElementById("action-modal-body");
+        b.innerHTML = mode === "checkout"
+          ? `<h3 class="wordmark text-2xl uppercase mb-4">CHECKOUT (${document.getElementById("bag-total").textContent})</h3><form id="checkout-form" class="space-y-3"><input required placeholder="FULL NAME" class="w-full border p-3 text-xs uppercase"/><input type="email" required placeholder="EMAIL" class="w-full border p-3 text-xs uppercase"/><button class="w-full bg-obsidian text-white rounded-full py-3 text-xs uppercase tracking-[0.2em]">CONFIRM ORDER</button></form>`
+          : `<h3 class="wordmark text-2xl uppercase mb-4">${mode === "vip" ? "JOIN THE ATELIER" : "PRIVATE FITTING"}</h3><form id="vip-form" class="space-y-3"><input required placeholder="YOUR NAME" class="w-full border p-3 text-xs uppercase"/><input type="email" required placeholder="EMAIL ADDRESS" class="w-full border p-3 text-xs uppercase"/><button class="w-full bg-obsidian text-white rounded-full py-3 text-xs uppercase tracking-[0.2em]">SUBMIT</button></form>`;
+        toggleEl("action-modal", true);
+      }
+
+      document.getElementById("currency-toggle-btn").onclick = (e) => { state.currency = state.currency === "USD" ? "BDT" : "USD"; e.target.textContent = state.currency === "USD" ? "USD $" : "BDT ৳"; renderProducts(); renderBag(); };
+      document.getElementById("hero-search-form").onsubmit = (e) => { e.preventDefault(); state.search = document.getElementById("hero-search-input").value; renderProducts(); document.getElementById("shop").scrollIntoView(); };
+      document.getElementById("hero-search-input").oninput = (e) => { state.search = e.target.value; renderProducts(); };
+      document.getElementById("category-tabs").onclick = (e) => { const b = e.target.closest(".cat-tab"); if (b) { state.category = b.dataset.cat; renderProducts(); } };
+      document.getElementById("sort-select").onchange = (e) => { state.sort = e.target.value; renderProducts(); };
+      document.getElementById("clear-filters-btn").onclick = () => { state.category = "ALL"; state.search = ""; document.getElementById("hero-search-input").value = ""; renderProducts(); };
+      document.getElementById("carousel-prev").onclick = () => document.getElementById("pill-carousel").scrollBy({ left: -260, behavior: "smooth" });
+      document.getElementById("carousel-next").onclick = () => document.getElementById("pill-carousel").scrollBy({ left: 260, behavior: "smooth" });
+      document.getElementById("pill-carousel").onclick = (e) => { const c = e.target.closest("[data-category-jump]"); if (c) { state.category = c.dataset.categoryJump; renderProducts(); document.getElementById("shop").scrollIntoView(); } };
+      document.getElementById("product-grid").onclick = (e) => {
+        const qv = e.target.closest("[data-qv]"), add = e.target.closest("[data-quick-add]"), w = e.target.closest("[data-wish]");
+        if (qv) {
+          const p = PRODUCTS.find(x => x.id === qv.dataset.qv); state.qvId = p.id; state.qvSize = p.sizes[0];
+          document.getElementById("qv-cat").textContent = p.category; document.getElementById("qv-title").textContent = p.title;
+          document.getElementById("qv-price").textContent = fmt(p.priceUsd); document.getElementById("qv-desc").textContent = p.description;
+          document.getElementById("qv-sizes").innerHTML = p.sizes.map(s => `<button type="button" data-sz="${s}" class="px-4 py-1.5 rounded-full text-[10px] border ${s === state.qvSize ? "bg-obsidian text-white" : ""}">${s}</button>`).join("");
+          toggleEl("quickview-modal", true);
+        } else if (add) addToBag(add.dataset.quickAdd);
+        else if (w) { const id = w.dataset.wish; state.wishlist.has(id) ? state.wishlist.delete(id) : state.wishlist.add(id); renderProducts(); }
+      };
+      document.getElementById("qv-sizes").onclick = (e) => { const b = e.target.closest("[data-sz]"); if (b) { state.qvSize = b.dataset.sz; [...document.getElementById("qv-sizes").children].forEach(c => { c.classList.toggle("bg-obsidian", c === b); c.classList.toggle("text-white", c === b); }); } };
+      document.getElementById("qv-add-btn").onclick = () => { addToBag(state.qvId, state.qvSize); toggleEl("quickview-modal", false); toggleEl("bag-drawer-wrap", true); };
+      document.getElementById("close-qv-btn").onclick = () => toggleEl("quickview-modal", false);
+      document.getElementById("open-bag-btn-hero").onclick = document.getElementById("open-bag-btn-light").onclick = () => toggleEl("bag-drawer-wrap", true);
+      document.getElementById("close-bag-btn").onclick = document.getElementById("bag-backdrop").onclick = () => toggleEl("bag-drawer-wrap", false);
+      document.getElementById("bag-items-container").onclick = (e) => {
+        const inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]");
+        if (inc) { const [id,sz] = inc.dataset.inc.split("|"); state.bag.find(i => i.id === id && i.size === sz).qty++; }
+        if (dec) { const [id,sz] = dec.dataset.dec.split("|"); const idx = state.bag.findIndex(i => i.id === id && i.size === sz); if (state.bag[idx].qty > 1) state.bag[idx].qty--; else state.bag.splice(idx,1); }
+        renderBag();
+      };
+      document.getElementById("promo-form").onsubmit = (e) => { e.preventDefault(); state.promo = document.getElementById("promo-input").value.trim().toUpperCase() === "DESKART10"; renderBag(); toast(state.promo ? "DESKART10 APPLIED" : "TRY DESKART10"); };
+      document.getElementById("proceed-checkout-btn").onclick = () => { toggleEl("bag-drawer-wrap", false); openModal("checkout"); };
+      document.getElementById("open-menu-btn-hero").onclick = document.getElementById("open-menu-btn-light").onclick = () => toggleEl("menu-overlay", true);
+      document.getElementById("close-menu-btn").onclick = () => toggleEl("menu-overlay", false);
+      document.querySelectorAll(".menu-nav-link").forEach(a => a.onclick = () => toggleEl("menu-overlay", false));
+      document.getElementById("open-vip-btn").onclick = () => openModal("vip");
+      document.getElementById("open-concierge-btn").onclick = () => openModal("fitting");
+      document.getElementById("close-action-modal").onclick = () => toggleEl("action-modal", false);
+      document.getElementById("footer-newsletter-form").onsubmit = (e) => { e.preventDefault(); e.target.reset(); toast("SUBSCRIBED TO DESKART"); };
+      document.getElementById("action-modal-body").onsubmit = (e) => { e.preventDefault(); if (e.target.id === "checkout-form") { state.bag = []; state.promo = false; renderBag(); } toggleEl("action-modal", false); toast("CONFIRMED BY DESKART"); };
+
+      renderProducts(); renderBag();
+    })();
+  </script>
+</body>
+</html>
